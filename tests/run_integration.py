@@ -27,6 +27,10 @@ import time
 import urllib.request
 
 TESTAPP, SIM = sys.argv[1], sys.argv[2]
+
+# Print each result at once: if ctest stops the test on its timeout, what
+# was printed so far is still in the test output
+sys.stdout.reconfigure(line_buffering=True)
 PY = sys.executable
 
 # name: (profile, mac, password, configured)
@@ -161,6 +165,10 @@ def has(name, text):
 failures = []
 
 
+class StopTest(Exception):
+    """The checks that are left cannot pass"""
+
+
 def fail(msg):
     failures.append(msg)
     print("FAIL: " + msg)
@@ -176,6 +184,9 @@ try:
     for n in ("relay25", "plug2", "pro3em", "em3", "pm1", "dimmer4"):
         if wait_for(has(n, "NEW NODE ONLINE"), n + " online") >= 0:
             ok("%s found and online" % n)
+    if failures:
+        # Nothing below can pass; stop here and show the logs
+        raise StopTest()
     wait_for(has("relay25", "NEW NODE ONLINE nickname 20"), "relay25 pinned index 20") >= 0 and ok("pinned index")
     wait_for(has("relay25", "ON channel 0 zone 2 subzone 1"), "relay25 output 0 on") >= 0 and ok("Gen1 output state")
     wait_for(has("relay25", "OFF channel 1 zone 2 subzone 1"), "relay25 output 1 off") >= 0 and ok("Gen1 second output")
@@ -246,6 +257,8 @@ try:
     else:
         fail("pm1 did not come back")
 
+except StopTest:
+    pass
 finally:
     try:
         send("quit")
