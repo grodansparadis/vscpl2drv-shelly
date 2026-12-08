@@ -74,7 +74,9 @@ def sim_state(port):
 
 
 ports = {n: free_port() for n in DEVICES}
+started = time.time()
 sims = {n: start_sim(n, ports[n]) for n in DEVICES}
+print("%d simulators started in %.1f s" % (len(sims), time.time() - started))
 
 cfg = {
     "scan": ["127.0.0.1/32"],

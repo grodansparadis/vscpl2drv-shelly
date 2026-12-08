@@ -38,6 +38,7 @@ import hashlib
 import json
 import os
 import random
+import socketserver
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -207,6 +208,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(404, {"code": 404, "message": "No handler for %s" % path})
 
 
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer.server_bind() looks up the host name of the address
+        # (socket.getfqdn), which can take many seconds on macOS. The name is
+        # not used.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name = ARGS.bind
+        self.server_port = self.server_address[1]
+
+
 def main():
     global ARGS, DEV, NONCES
     ap = argparse.ArgumentParser(description="Shelly local API simulator")
@@ -220,7 +231,7 @@ def main():
     ARGS = ap.parse_args()
     NONCES = set()
     DEV = Device(ARGS.profile, (ARGS.mac or "AABBCC" + os.urandom(3).hex()).upper())
-    srv = ThreadingHTTPServer((ARGS.bind, ARGS.port), Handler)
+    srv = Server((ARGS.bind, ARGS.port), Handler)
     print("Simulating %s (Gen%d, MAC %s) on %s:%d" % (ARGS.profile, DEV.gen, DEV.mac, ARGS.bind,
                                                      srv.server_address[1]), flush=True)
     srv.serve_forever()
