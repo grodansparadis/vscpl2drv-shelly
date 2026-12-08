@@ -1,0 +1,61 @@
+# vscpl2drv-shelly
+
+[![Linux build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/linux-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/linux-build-status.yml)
+[![Windows build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/windows-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/windows-build-status.yml)
+[![macOS build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/macos-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/macos-build-status.yml)
+[![Raspberry Pi 32-bit build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-32-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-32-build-status.yml)
+[![Raspberry Pi 64-bit build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-64-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-64-build-status.yml)
+
+A VSCP level II driver that lets the [VSCP daemon](https://github.com/grodansparadis/vscp)
+and other VSCP host applications work with [Shelly](https://www.shelly.com)
+relays, plugs, dimmers and energy meters of all generations (Gen1, Gen2,
+Gen3 and Gen4) on the local network.
+
+* **Finding devices**: from a list of addresses and by scanning networks.
+  Each device becomes a VSCP node with its own GUID (from its MAC address),
+  nickname, zone and subzone, announces itself with *New node online* and
+  answers *Who is there?*.
+* **Heartbeat** for every device that answers.
+* **On/off status** of relays, switches and lights as *On*/*Off* events.
+* **Current and energy**: power, current, voltage, energy and power factor
+  as measurement events.
+* **On/off control**: *TurnOn*, *TurnOff* and *Toggle state* events, or
+  register writes, switch the outputs.
+
+The driver uses the local HTTP API of the devices: Gen1 REST with HTTP Basic
+authentication, and the Gen2+ RPC API with SHA-256 digest authentication. No
+Shelly cloud account or MQTT broker is needed.
+
+## Build
+
+All dependencies (the VSCP headers, spdlog and nlohmann-json) are fetched
+automatically by CMake. The libcurl development package must be installed
+(`apt install libcurl4-openssl-dev` on Debian/Ubuntu).
+
+```sh
+cmake -S . -B build
+cmake --build build
+cd build && ctest --output-on-failure
+```
+
+## Try it
+
+```sh
+echo '{ "scan": "192.168.1.0/24" }' > scan.json
+./build/testapp/testapp scan.json 30
+```
+
+prints the Shelly devices on the network and their events for 30 seconds.
+Without hardware, use the simulator in `tools/shelly-sim.py`.
+
+## Documentation
+
+The documentation is at
+[grodansparadis.github.io/vscpl2drv-shelly](https://grodansparadis.github.io/vscpl2drv-shelly)
+(source in [docs](docs/)): [configuration](docs/configure.md),
+[events](docs/vscp-events.md), [supported devices](docs/devices.md),
+[registers](docs/registers.md). The MDF is [mdf/vscpl2drv-shelly.xml](mdf/vscpl2drv-shelly.xml).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

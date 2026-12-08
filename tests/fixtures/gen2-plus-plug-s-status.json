@@ -1,0 +1,27 @@
+{
+  "switch:0": {
+    "id": 0,
+    "source": "init",
+    "output": true,
+    "apower": 5.1,
+    "voltage": 232.7,
+    "current": 0.043,
+    "aenergy": {
+      "total": 105129.833,
+      "by_minute": [
+        84.464,
+        84.916,
+        84.464
+      ],
+      "minute_ts": 1796754720
+    },
+    "temperature": {
+      "tC": 17.1,
+      "tF": 62.7
+    }
+  },
+  "sys": {
+    "mac": "A1B2C3D4E5F6",
+    "uptime": 6983
+  }
+}

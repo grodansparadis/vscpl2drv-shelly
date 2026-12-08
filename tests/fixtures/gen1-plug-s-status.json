@@ -1,0 +1,30 @@
+{
+  "relays": [
+    {
+      "ison": true,
+      "has_timer": false,
+      "timer_started": 0,
+      "timer_duration": 0,
+      "timer_remaining": 0,
+      "overpower": false,
+      "source": "http"
+    }
+  ],
+  "meters": [
+    {
+      "power": 2.13,
+      "overpower": 0.0,
+      "is_valid": true,
+      "timestamp": 1796758346,
+      "counters": [
+        2.139,
+        2.156,
+        2.161
+      ],
+      "total": 242
+    }
+  ],
+  "temperature": 32.26,
+  "overtemperature": false,
+  "uptime": 6817
+}
