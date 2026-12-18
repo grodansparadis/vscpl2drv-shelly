@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 - First version: Shelly Gen1, Gen2, Gen3 and Gen4 devices as VSCP nodes
 - Finds devices from a host list and by scanning networks; New node online, Who is there? response, heartbeats
 - On/Off events for relays, switches and lights; power, current, voltage, energy and power factor measurements
