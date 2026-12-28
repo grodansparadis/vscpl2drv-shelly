@@ -6,6 +6,8 @@
 [![Raspberry Pi 32-bit build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-32-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-32-build-status.yml)
 [![Raspberry Pi 64-bit build](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-64-build-status.yml/badge.svg)](https://github.com/grodansparadis/vscpl2drv-shelly/actions/workflows/raspberry-pi-64-build-status.yml)
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-shelly/>
+
 A VSCP level II driver that lets the [VSCP daemon](https://github.com/grodansparadis/vscp)
 and other VSCP host applications work with [Shelly](https://www.shelly.com)
 relays, plugs, dimmers and energy meters of all generations (Gen1, Gen2,
